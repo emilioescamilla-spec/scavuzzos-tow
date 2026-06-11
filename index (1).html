@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scavuzzo's Tug of War — Live Roster</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#CC3333;--rd:#8a1f1f;--rb:#1c0808;--rbr:#3a1010;
+  --amb:#EF9F27;--ab:#1c1000;--abr:#4a3000;
+  --grn:#5a9a1a;--gb:#0c1800;--gbr:#2a4000;
+  --bg:#0c0808;--sf:#140e0e;--sf2:#1c1212;--sf3:#241616;
+  --tx:#f2ece4;--mt:#7a6a60;--ht:#4a3a30;--border:#2a1a14;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+.app{max-width:640px;margin:0 auto;padding:0 0 4rem}
+.hero{padding:0;position:relative;overflow:hidden}
+.hero-inner{padding:2.25rem 1.5rem 2rem;text-align:center;position:relative;z-index:1}
+.ember{position:absolute;bottom:0;left:0;right:0;pointer-events:none}
+.brands{display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:1.25rem}
+.brand{font-size:9px;font-weight:700;letter-spacing:1.2px;padding:3px 8px;border-radius:3px;text-transform:uppercase}
+.brand-main{background:var(--red);color:#fff}
+.brand-sub{background:var(--sf3);color:var(--amb);border:1px solid var(--abr)}
+.eyebrow{font-size:10px;letter-spacing:3.5px;color:var(--amb);text-transform:uppercase;margin-bottom:.4rem;opacity:.8}
+.title{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,12vw,72px);color:var(--tx);letter-spacing:3px;line-height:.9}
+.title em{color:var(--amb);font-style:normal}
+.tagline{font-size:12px;color:var(--mt);margin-top:.6rem}
+.rules{display:flex;justify-content:center;gap:6px;margin-top:1.1rem;flex-wrap:wrap}
+.rule{background:var(--sf2);border:1px solid var(--border);border-radius:20px;padding:4px 11px;font-size:11px;color:var(--mt)}
+.rule strong{color:var(--amb);font-weight:600}
+.setup{margin:1.25rem 1rem;background:var(--ab);border:1px solid var(--abr);border-radius:12px;padding:1.1rem 1.2rem}
+.setup-title{font-size:13px;font-weight:600;color:var(--amb);margin-bottom:.5rem}
+.setup-steps{font-size:12px;color:#c8a060;line-height:2;margin-bottom:.9rem}
+.setup-steps ol{padding-left:1.1rem}
+.setup-steps code{background:#2a1800;border-radius:3px;padding:1px 5px;font-size:11px;color:var(--amb);font-family:monospace}
+.irow{display:flex;flex-direction:column;gap:5px;margin-bottom:.75rem}
+.irow label{font-size:10px;color:var(--mt);text-transform:uppercase;letter-spacing:.6px}
+.irow input{background:#0c0808;border:1px solid var(--rbr);border-radius:7px;color:var(--tx);padding:9px 11px;font-family:'Inter',sans-serif;font-size:12px}
+.irow input::placeholder{color:#3a2a20}
+.irow input:focus{outline:none;border-color:var(--amb)}
+.col-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:.75rem}
+.col-note{font-size:11px;color:var(--mt);margin-bottom:.75rem;line-height:1.7}
+.col-note code{background:#1c1000;border-radius:3px;padding:1px 5px;font-size:11px;color:var(--amb);font-family:monospace}
+.save-btn{background:var(--amb);color:#1a0800;border:none;border-radius:7px;padding:8px 20px;font-weight:700;font-family:'Inter',sans-serif;font-size:12px;cursor:pointer}
+.save-btn:hover{background:#d48a18}
+.setup-msg{font-size:11px;margin-top:6px;min-height:16px}
+.sbar{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.5rem;background:var(--sf);border-bottom:1px solid var(--border);font-size:11px;color:var(--mt);gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ht);flex-shrink:0;transition:background .3s}
+.dot.live{background:var(--grn);box-shadow:0 0 6px var(--grn)}
+.dot.err{background:var(--red)}
+.sbar-l{display:flex;align-items:center;gap:6px}
+.rbtn{background:transparent;border:1px solid var(--border);border-radius:5px;color:var(--mt);font-size:11px;padding:3px 9px;cursor:pointer;font-family:'Inter',sans-serif}
+.rbtn:hover{border-color:var(--amb);color:var(--amb)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:1rem 1rem .25rem}
+.stat{background:var(--sf);border:1px solid var(--border);border-radius:9px;padding:10px 8px;text-align:center}
+.stat-val{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--amb);line-height:1}
+.stat-lbl{font-size:10px;color:var(--mt);text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+.sec-hd{display:flex;align-items:center;gap:8px;padding:.75rem 1rem .4rem;margin-top:.5rem}
+.sec-line{flex:1;height:1px;background:var(--border)}
+.sec-txt{font-size:10px;font-weight:600;color:var(--mt);text-transform:uppercase;letter-spacing:1.2px;white-space:nowrap}
+.tcard{margin:.4rem 1rem;background:var(--sf);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.thead{display:flex;align-items:center;justify-content:space-between;padding:.65rem .9rem;border-bottom:1px solid var(--border);gap:8px;flex-wrap:wrap}
+.tname{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1.2px;color:var(--tx)}
+.thead-r{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pts-pill{font-family:'Bebas Neue',sans-serif;font-size:14px;padding:3px 10px;border-radius:20px;letter-spacing:.5px}
+.spill{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase}
+.ok{background:var(--gb);color:#7ac030;border:1px solid var(--gbr)}
+.wn{background:var(--ab);color:#d09030;border:1px solid var(--abr)}
+.er{background:var(--rb);color:#e06060;border:1px solid var(--rbr)}
+.pto{color:#7ac030}.ptw{color:#d09030}.pte{color:#e06060}
+.pbar{padding:.4rem .9rem .5rem}
+.ptrack{height:3px;background:var(--sf3);border-radius:2px;overflow:hidden}
+.pfill{height:100%;border-radius:2px;transition:width .4s}
+.player{display:flex;align-items:center;gap:7px;padding:6px .9rem;border-top:1px solid var(--border);font-size:12px}
+.pno{color:var(--ht);min-width:16px;font-size:10px;font-weight:600}
+.pnm{flex:1;color:var(--tx);font-weight:500}
+.pdp{color:var(--mt);font-size:11px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbadge{border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700}
+.ca{background:var(--rb);color:#e08080}
+.ct{background:var(--ab);color:#c09050}
+.ck{background:var(--gb);color:#70a840}
+.pp{font-family:'Bebas Neue',sans-serif;font-size:15px;min-width:24px;text-align:right}
+.ppa{color:#e08080}.ppt{color:#c09050}.ppk{color:#70a840}
+.tfoot{display:flex;justify-content:space-between;padding:5px .9rem;background:var(--sf2);border-top:1px solid var(--border);font-size:10px;color:var(--ht)}
+.empty{text-align:center;padding:3rem 1rem}
+.empty-icon{font-size:32px;margin-bottom:.75rem;opacity:.3}
+.empty-txt{font-size:13px;color:var(--mt)}
+.lastup{text-align:center;font-size:10px;color:var(--ht);padding:.5rem;margin-top:.5rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="hero">
+  <svg class="ember" viewBox="0 0 640 44" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" height="44">
+    <path d="M0,44 C50,30 80,8 115,22 C150,36 168,4 200,18 C232,32 250,2 282,16 C314,30 332,0 364,14 C396,28 416,2 448,16 C480,30 500,4 532,18 C564,32 590,6 620,20 L640,44Z" fill="#CC3333" opacity=".15"/>
+    <path d="M0,44 C45,34 72,16 108,28 C144,40 162,12 194,26 C226,40 246,10 278,24 C310,38 330,8 362,22 C394,36 414,8 446,22 C478,36 500,10 532,24 C564,38 592,14 640,26 L640,44Z" fill="#EF9F27" opacity=".1"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="brands">
+      <span class="brand brand-main">Scavuzzo's</span>
+      <span class="brand brand-sub">S&amp;S Meat Co.</span>
+      <span class="brand brand-sub">4G Meat</span>
+      <span class="brand brand-sub">5G Freight</span>
+    </div>
+    <div class="eyebrow">2026 Employee Picnic</div>
+    <div class="title">Tug of <em>War</em></div>
+    <div class="tagline">Live team rosters — refreshes every 30 seconds</div>
+    <div class="rules">
+      <span class="rule"><strong>16.0 pts</strong> max</span>
+      <span class="rule"><strong>8–16</strong> players</span>
+      <span class="rule">Adult <strong>2.0</strong> · Teen <strong>1.5</strong> · Child <strong>1.0</strong></span>
+    </div>
+  </div>
+</div>
+
+<div class="setup" id="setupBox">
+  <div class="setup-title">⚙️ Connect your Google Sheet — one time only</div>
+  <div class="setup-steps">
+    <ol>
+      <li>Open your Google Sheet → <strong>Share</strong> → <code>Anyone with the link — Viewer</code></li>
+      <li>Copy the Sheet ID from the URL — the long string between <code>/d/</code> and <code>/edit</code></li>
+      <li>Paste below and hit <strong>Connect</strong></li>
+    </ol>
+  </div>
+  <div class="irow">
+    <label>Google Sheet ID</label>
+    <input type="text" id="cfgSheet" placeholder="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms">
+  </div>
+  <div class="col-note">
+    Match the column letters from your Sheet. Based on your Form setup:<br>
+    Timestamp=<code>A</code> · First Name=<code>B</code> · Last Name=<code>C</code> · Department=<code>D</code> · Team Name=<code>E</code> · Category=<code>F</code>
+  </div>
+  <div class="col-grid">
+    <div class="irow" style="margin:0"><label>First Name</label><input type="text" id="cFi" value="B" maxlength="2"></div>
+    <div class="irow" style="margin:0"><label>Last Name</label><input type="text" id="cLa" value="C" maxlength="2"></div>
+    <div class="irow" style="margin:0"><label>Department</label><input type="text" id="cDe" value="D" maxlength="2"></div>
+    <div class="irow" style="margin:0"><label>Team Name</label><input type="text" id="cTe" value="E" maxlength="2"></div>
+    <div class="irow" style="margin:0"><label>Category</label><input type="text" id="cCa" value="F" maxlength="2"></div>
+    <div class="irow" style="margin:0"><label>Skip rows</label><input type="number" id="hdr" value="1" min="1" max="5"></div>
+  </div>
+  <button class="save-btn" onclick="saveCfg()">Connect Sheet</button>
+  <div class="setup-msg" id="setupMsg"></div>
+</div>
+
+<div class="sbar" id="sbar" style="display:none">
+  <div class="sbar-l"><div class="dot" id="dot"></div><span id="stxt">Connecting...</span></div>
+  <button class="rbtn" onclick="fetchData(true)">↻ Refresh now</button>
+</div>
+
+<div class="stats" id="statsRow" style="display:none">
+  <div class="stat"><div class="stat-val" id="sT">—</div><div class="stat-lbl">Teams</div></div>
+  <div class="stat"><div class="stat-val" id="sP">—</div><div class="stat-lbl">Players</div></div>
+  <div class="stat"><div class="stat-val" id="sV">—</div><div class="stat-lbl">Valid</div></div>
+  <div class="stat"><div class="stat-val" id="sO">—</div><div class="stat-lbl">Over cap</div></div>
+</div>
+
+<div id="rOut"></div>
+<div class="lastup" id="lastup" style="display:none"></div>
+</div>
+
+<script>
+const MAX=16,MINP=8,MAXP=16;
+let CFG={},timer=null;
+
+function parseCat(s){
+  if(!s)return{key:'adult',pts:2,lbl:'Adult',bc:'ca',pc:'ppa'};
+  const l=s.toLowerCase();
+  if(l.includes('adult')||l.includes('18'))return{key:'adult',pts:2,lbl:'Adult',bc:'ca',pc:'ppa'};
+  if(l.includes('teen')||l.includes('13')||l.includes('17'))return{key:'teen',pts:1.5,lbl:'Teen',bc:'ct',pc:'ppt'};
+  if(l.includes('child')||l.includes('12')||l.includes('under')||l.includes('kid'))return{key:'child',pts:1,lbl:'Child',bc:'ck',pc:'ppk'};
+  return{key:'adult',pts:2,lbl:'Adult',bc:'ca',pc:'ppa'};
+}
+
+function ldCfg(){
+  try{CFG=JSON.parse(localStorage.getItem('tow_cfg2')||'{}');}catch(e){CFG={};}
+  if(CFG.sheetId){
+    document.getElementById('cfgSheet').value=CFG.sheetId;
+    document.getElementById('cFi').value=CFG.cFi||'B';
+    document.getElementById('cLa').value=CFG.cLa||'C';
+    document.getElementById('cDe').value=CFG.cDe||'D';
+    document.getElementById('cTe').value=CFG.cTe||'E';
+    document.getElementById('cCa').value=CFG.cCa||'F';
+    document.getElementById('hdr').value=CFG.hdr||1;
+    document.getElementById('setupBox').style.display='none';
+    document.getElementById('sbar').style.display='flex';
+    document.getElementById('statsRow').style.display='grid';
+    startLive();
+  }
+}
+
+async function saveCfg(){
+  const id=document.getElementById('cfgSheet').value.trim();
+  const msg=document.getElementById('setupMsg');
+  if(!id){msg.textContent='Paste your Sheet ID first.';msg.style.color='#e06060';return;}
+  msg.textContent='Testing connection...';msg.style.color='#EF9F27';
+  CFG={sheetId:id,cFi:document.getElementById('cFi').value.trim().toUpperCase()||'B',cLa:document.getElementById('cLa').value.trim().toUpperCase()||'C',cDe:document.getElementById('cDe').value.trim().toUpperCase()||'D',cTe:document.getElementById('cTe').value.trim().toUpperCase()||'E',cCa:document.getElementById('cCa').value.trim().toUpperCase()||'F',hdr:parseInt(document.getElementById('hdr').value)||1};
+  try{
+    const rows=await loadSheet(id);
+    localStorage.setItem('tow_cfg2',JSON.stringify(CFG));
+    msg.textContent='✓ Connected! Sheet has '+(rows.length)+' rows.';msg.style.color='#7ac030';
+    document.getElementById('setupBox').style.display='none';
+    document.getElementById('sbar').style.display='flex';
+    document.getElementById('statsRow').style.display='grid';
+    startLive();
+  }catch(e){
+    msg.textContent='✗ '+e.message+' — make sure sharing is "Anyone with the link can view".';
+    msg.style.color='#e06060';
+  }
+}
+
+async function loadSheet(id){
+  const url=`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:json&sheet=Form+Responses+1`;
+  const r=await fetch(url);
+  if(!r.ok)throw new Error('HTTP '+r.status+' — Sheet not found or not public');
+  const txt=await r.text();
+  const m=txt.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\)/);
+  if(!m)throw new Error('Unexpected response from Google');
+  const json=JSON.parse(m[1]);
+  if(json.status==='error')throw new Error(json.errors?.[0]?.message||'Sheet error');
+  const cols=json.table.cols;
+  const rows=json.table.rows||[];
+  return rows.map(row=>({raw:row.c.map((c,i)=>c?(c.f!==undefined&&c.f!==null?c.f:c.v)??'':''),cols}));
+}
+
+function colN(letter){return letter.charCodeAt(0)-65;}
+
+function parseRows(rows){
+  const skip=CFG.hdr||1;
+  return rows.slice(skip).filter(r=>{
+    const t=String(r.raw[colN(CFG.cTe)]||'').trim();
+    return t.length>0;
+  }).map(r=>({
+    first:String(r.raw[colN(CFG.cFi)]||'').trim(),
+    last:String(r.raw[colN(CFG.cLa)]||'').trim(),
+    dept:String(r.raw[colN(CFG.cDe)]||'').trim(),
+    teamRaw:String(r.raw[colN(CFG.cTe)]||'').trim(),
+    team:String(r.raw[colN(CFG.cTe)]||'').trim().toLowerCase(),
+    cat:parseCat(String(r.raw[colN(CFG.cCa)]||''))
+  }));
+}
+
+function grpTeams(players){
+  const t={};
+  players.forEach(p=>{if(!t[p.team])t[p.team]={name:p.teamRaw,players:[]};t[p.team].players.push(p);});
+  return Object.values(t);
+}
+
+async function fetchData(manual=false){
+  if(!CFG.sheetId)return;
+  const dot=document.getElementById('dot'),stxt=document.getElementById('stxt');
+  if(manual){stxt.textContent='Refreshing...';dot.className='dot';}
+  try{
+    const rows=await loadSheet(CFG.sheetId);
+    const players=parseRows(rows);
+    const teams=grpTeams(players);
+    renderRosters(teams,players);
+    dot.className='dot live';stxt.textContent='Live · refreshes every 30s';
+    const lu=document.getElementById('lastup');lu.style.display='block';lu.textContent='Last updated '+new Date().toLocaleTimeString();
+  }catch(e){
+    dot.className='dot err';stxt.textContent='Error: '+e.message;
+    document.getElementById('rOut').innerHTML=`<div class="empty"><div class="empty-icon">⚠️</div><div class="empty-txt">${e.message}</div></div>`;
+  }
+}
+
+function renderRosters(teams,all){
+  let valid=0,over=0;
+  teams.forEach(t=>{const p=t.players.reduce((s,p)=>s+(p.cat.pts),0);if(p>MAX||t.players.length>MAXP)over++;else if(t.players.length>=MINP)valid++;});
+  document.getElementById('sT').textContent=teams.length;
+  document.getElementById('sP').textContent=all.length;
+  document.getElementById('sV').textContent=valid;
+  document.getElementById('sO').textContent=over;
+  if(!teams.length){document.getElementById('rOut').innerHTML='<div class="empty"><div class="empty-icon">🪢</div><div class="empty-txt">No sign-ups yet. Share the Google Form link!</div></div>';return;}
+  const overT=teams.filter(t=>{const p=t.players.reduce((s,x)=>s+x.cat.pts,0);return p>MAX||t.players.length>MAXP;});
+  const validT=teams.filter(t=>{const p=t.players.reduce((s,x)=>s+x.cat.pts,0);return p<=MAX&&t.players.length>=MINP&&t.players.length<=MAXP;});
+  const pendT=teams.filter(t=>{const p=t.players.reduce((s,x)=>s+x.cat.pts,0);return p<=MAX&&t.players.length<MINP;});
+  let h='';
+  if(overT.length){h+=shd('⛔ Needs attention');overT.forEach(t=>h+=tcard(t));}
+  if(validT.length){h+=shd('✅ Ready to pull');validT.forEach(t=>h+=tcard(t));}
+  if(pendT.length){h+=shd('⏳ Building roster');pendT.forEach(t=>h+=tcard(t));}
+  document.getElementById('rOut').innerHTML=h;
+}
+
+function shd(l){return`<div class="sec-hd"><div class="sec-line"></div><div class="sec-txt">${l}</div><div class="sec-line"></div></div>`;}
+
+function tcard(t){
+  const pts=parseFloat(t.players.reduce((s,p)=>s+p.cat.pts,0).toFixed(1));
+  const pct=Math.min(100,Math.round(pts/MAX*100));
+  const over=pts>MAX||t.players.length>MAXP;
+  const valid=!over&&t.players.length>=MINP;
+  const sc=over?'er':valid?'ok':'wn';
+  const pc=over?'pte':valid?'pto':'ptw';
+  const bc=over?'#CC3333':valid?'#5a9a1a':'#EF9F27';
+  const st=over?(pts>MAX?`Over by ${(pts-MAX).toFixed(1)} pts`:'Too many players'):valid?'Valid':'Needs '+Math.max(0,MINP-t.players.length)+' more';
+  const rem=parseFloat((MAX-pts).toFixed(1));
+  const rows=t.players.map((p,i)=>`<div class="player"><span class="pno">${i+1}</span><span class="pnm">${p.first} ${p.last}</span><span class="pdp">${p.dept}</span><span class="cbadge ${p.cat.bc}">${p.cat.lbl}</span><span class="pp ${p.cat.pc}">${p.cat.pts.toFixed(1)}</span></div>`).join('');
+  return`<div class="tcard"><div class="thead"><span class="tname">${t.name}</span><div class="thead-r"><span class="pts-pill ${pc}">${pts.toFixed(1)}/16</span><span class="spill ${sc}">${st}</span></div></div><div class="pbar"><div class="ptrack"><div class="pfill" style="width:${pct}%;background:${bc}"></div></div></div>${rows}<div class="tfoot"><span>${t.players.length} player${t.players.length!==1?'s':''}</span><span>${rem>0?rem.toFixed(1)+' pts left':rem===0?'Full':'—'}</span></div></div>`;
+}
+
+function startLive(){fetchData();if(timer)clearInterval(timer);timer=setInterval(()=>fetchData(),30000);}
+ldCfg();
+</script>
+</body>
+</html>
